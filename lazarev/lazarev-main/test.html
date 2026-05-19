@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flip Button</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+      font-family: sans-serif;
+    }
+
+    .btn {
+      background: #0d6efd;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 10px;
+      cursor: pointer;
+      perspective: 1000px;
+      transition: transform 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    .text-wrapper {
+      position: relative;
+      display: inline-block;
+      height: 24px;
+      width: 100px;
+    }
+
+    .text {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      backface-visibility: hidden;
+      transition: transform 0.5s ease;
+      text-align: center;
+      color: white;
+      font-size: 20px;
+    }
+
+    .text.front {
+      transform: rotateX(0deg);
+    }
+
+    .text.back {
+      transform: rotateX(90deg);
+    }
+
+    .btn:hover .text.front {
+      transform: rotateX(-90deg);
+    }
+
+    .btn:hover .text.back {
+      transform: rotateX(0deg);
+    }
+  </style>
+</head>
+<body>
+
+  <button class="btn">
+    <div class="text-wrapper">
+      <span class="text front">Click me</span>
+      <span class="text back">Click me</span>
+    </div>
+  </button>
+
+</body>
+</html>
